@@ -1,0 +1,179 @@
+table business_denormalized_data
+	lineageTag: 52f81ab3-2bde-4f71-92ac-0f720cdb25c5
+	sourceLineageTag: [dbo].[business_denormalized_data]
+
+	column orderid
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7c3f1d62-ad4b-4c76-8fbd-f20c14a89797
+		sourceLineageTag: orderid
+		summarizeBy: none
+		sourceColumn: orderid
+
+		annotation SummarizationSetBy = Automatic
+
+	column orderdate
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d136c590-3ab3-455b-bda1-90d64a96f0c0
+		sourceLineageTag: orderdate
+		summarizeBy: none
+		sourceColumn: orderdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerid
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 30901602-b97b-4ae0-ab6a-b4bceff87593
+		sourceLineageTag: customerid
+		summarizeBy: none
+		sourceColumn: customerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column customername
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0b2a746a-5189-4183-aba5-1dcfd12e69a5
+		sourceLineageTag: customername
+		summarizeBy: none
+		sourceColumn: customername
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2c95f7fd-e9fb-4e04-8276-a322718daad1
+		sourceLineageTag: state
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f77998aa-d217-4dc2-b761-b7c627a29004
+		sourceLineageTag: region
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column productname
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 268f58fd-9e01-4710-8090-86e832ff1105
+		sourceLineageTag: productname
+		summarizeBy: none
+		sourceColumn: productname
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1d569074-cacc-4e1e-96ac-c114e340c5c9
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplierid
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2f30eeb3-a72c-4108-b00f-889f798f6dc2
+		sourceLineageTag: supplierid
+		summarizeBy: none
+		sourceColumn: supplierid
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a3277ee1-f630-42f9-8ed3-662911c3d0f1
+		sourceLineageTag: quantity
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitprice
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 169abf0b-1a04-4bb7-ba57-5a727749b132
+		sourceLineageTag: unitprice
+		summarizeBy: sum
+		sourceColumn: unitprice
+
+		annotation SummarizationSetBy = Automatic
+
+	column discountpct
+		dataType: double
+		sourceProviderType: float
+		lineageTag: a62ebadd-d88f-4d09-96b3-de4f09c071af
+		sourceLineageTag: discountpct
+		summarizeBy: sum
+		sourceColumn: discountpct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column salesamount
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 7075cccf-b60d-4ec4-a116-9938886fe2e5
+		sourceLineageTag: salesamount
+		summarizeBy: sum
+		sourceColumn: salesamount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column saleschannel
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3df48b6b-d6eb-4272-8521-6648243e47cd
+		sourceLineageTag: saleschannel
+		summarizeBy: none
+		sourceColumn: saleschannel
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesrepid
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d5ccafa8-592f-437b-ab1e-ce778843e6a1
+		sourceLineageTag: salesrepid
+		summarizeBy: none
+		sourceColumn: salesrepid
+
+		annotation SummarizationSetBy = Automatic
+
+	column storename
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8a369ce1-9189-4f2c-b61f-368b47cdeafa
+		sourceLineageTag: storename
+		summarizeBy: none
+		sourceColumn: storename
+
+		annotation SummarizationSetBy = Automatic
+
+	partition business_denormalized_data = entity
+		mode: directLake
+		source
+			entityName: business_denormalized_data
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

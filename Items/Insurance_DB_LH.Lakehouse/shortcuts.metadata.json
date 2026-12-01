@@ -1,0 +1,197 @@
+[
+  {
+    "name": "ServiceProvider",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/ServiceProvider",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "ProductCategory",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/ProductCategory",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "Product",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Product",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "PremiumPayment",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/PremiumPayment",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "PolicyEndorsement",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/PolicyEndorsement",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "Policy",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Policy",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "Lead",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Lead",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "CustomerFeedback",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/CustomerFeedback",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "Customer",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Customer",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "Commission",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Commission",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "ClaimPayment",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/ClaimPayment",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "Claim",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Claim",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "Branch",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Branch",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "Agent",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Agent",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  },
+  {
+    "name": "Adjuster",
+    "path": "/Tables/Bronze",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Adjuster",
+        "itemId": "facaa631-505f-b6d9-48be-4341f459102c",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "MountedRelationalDatabase"
+      }
+    }
+  }
+]

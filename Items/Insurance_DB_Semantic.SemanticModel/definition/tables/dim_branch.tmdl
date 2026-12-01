@@ -1,0 +1,118 @@
+table dim_branch
+	lineageTag: cd00038f-d68c-494b-a5a1-91c355965452
+	sourceLineageTag: [silver].[dim_branch]
+
+	column BranchID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 106549c1-f9c1-4276-9a0d-16ef29c2307c
+		sourceLineageTag: BranchID
+		summarizeBy: none
+		sourceColumn: BranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bd901ab0-3d76-48ad-bcb9-9a391df5640f
+		sourceLineageTag: BranchCode
+		summarizeBy: none
+		sourceColumn: BranchCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 45bfcc18-b5a6-4889-8e5d-2ce238583f89
+		sourceLineageTag: BranchName
+		summarizeBy: none
+		sourceColumn: BranchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8b487e28-a97b-4ee8-9c9c-212dbbcbd119
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 09335163-a696-4228-91a1-18a7aef2390a
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4f58e64e-d502-4f99-bd2c-b01734eed426
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: cded6f75-094b-4742-bc8a-ab1b76ee1c69
+		sourceLineageTag: OpenDate
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: f5530076-de5f-4f02-871d-356efe6bef21
+		sourceLineageTag: IsActive
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: d051d25a-1dd8-4ba1-96bb-815e859aab84
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: e0318c50-c638-424d-98c2-95cfb144b7c2
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_branch = entity
+		mode: directLake
+		source
+			entityName: dim_branch
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

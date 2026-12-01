@@ -1,0 +1,189 @@
+table fct_claim
+	lineageTag: 4b838c77-56bb-426e-be43-7f84e6dc8071
+	sourceLineageTag: [silver].[fct_claim]
+
+	column ClaimID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 028a0033-2483-4c05-9250-85380417d5aa
+		sourceLineageTag: ClaimID
+		summarizeBy: count
+		sourceColumn: ClaimID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClaimNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5071bea6-235b-4b24-971c-05d7ca97b3eb
+		sourceLineageTag: ClaimNumber
+		summarizeBy: none
+		sourceColumn: ClaimNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 41b20d1f-4d16-4f10-878c-1bc4af03a1f8
+		sourceLineageTag: PolicyID
+		summarizeBy: count
+		sourceColumn: PolicyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 79b8863b-f46a-4397-95ad-1a444dd1116e
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClaimType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9e7f0d64-7b7b-4bb6-9d73-e3a6eac6da80
+		sourceLineageTag: ClaimType
+		summarizeBy: none
+		sourceColumn: ClaimType
+
+		annotation SummarizationSetBy = Automatic
+
+	column LossDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 04bf96cf-7c5f-408d-841d-64393628bb05
+		sourceLineageTag: LossDate
+		summarizeBy: none
+		sourceColumn: LossDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 45bcac04-6339-400d-b40d-8ddbcdd06ad2
+		sourceLineageTag: ReportedDate
+		summarizeBy: none
+		sourceColumn: ReportedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClaimAmount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 2)
+		lineageTag: 876f0a61-da87-424b-b686-d7de98c7ba10
+		sourceLineageTag: ClaimAmount
+		summarizeBy: sum
+		sourceColumn: ClaimAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column ApprovedAmount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 2)
+		lineageTag: f175622c-41ad-4f5d-9f86-705e74ca5083
+		sourceLineageTag: ApprovedAmount
+		summarizeBy: sum
+		sourceColumn: ApprovedAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column ClaimStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: beeff36b-770e-494b-9592-9c7463a01b7f
+		sourceLineageTag: ClaimStatus
+		summarizeBy: none
+		sourceColumn: ClaimStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column RejectionReason
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9fec701b-f0ed-4e40-9e66-b8d69ba92221
+		sourceLineageTag: RejectionReason
+		summarizeBy: none
+		sourceColumn: RejectionReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column SettlementDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: cd05063e-bb7a-46e3-b04a-8c3ae59a3e56
+		sourceLineageTag: SettlementDate
+		summarizeBy: none
+		sourceColumn: SettlementDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column AdjusterID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a15ce021-4520-4c26-9185-dd4f3a1f268e
+		sourceLineageTag: AdjusterID
+		summarizeBy: none
+		sourceColumn: AdjusterID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProviderID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 667b7072-2f65-475b-a148-6672bf725935
+		sourceLineageTag: ProviderID
+		summarizeBy: count
+		sourceColumn: ProviderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 134bdbf7-6d5a-4e66-b862-73223c3316c2
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 01cc096e-6d73-4f29-a0e1-bce32152a66c
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_claim = entity
+		mode: directLake
+		source
+			entityName: fct_claim
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

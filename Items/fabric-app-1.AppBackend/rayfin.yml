@@ -1,0 +1,10 @@
+services:
+  auth:
+    expiryInMinutes: 60
+    enabled: false
+  data:
+    dialect: ''
+    allowIntrospection: false
+    enabled: false
+  storage:
+    enabled: false

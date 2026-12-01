@@ -1,0 +1,143 @@
+table dim_lead
+	lineageTag: d64b8a5f-ef03-4632-8e60-e1299df83b1a
+	sourceLineageTag: [silver].[dim_lead]
+
+	column LeadID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b298aa5b-0ac9-44af-bd91-874469aaee3f
+		sourceLineageTag: LeadID
+		summarizeBy: count
+		sourceColumn: LeadID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c1c54034-d658-450d-b462-af0224d5beea
+		sourceLineageTag: LeadName
+		summarizeBy: none
+		sourceColumn: LeadName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6f0d0052-137d-4862-a3b1-4572590bb491
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadSource
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a6e4cff2-bd1f-4f5c-b985-7162496883dc
+		sourceLineageTag: LeadSource
+		summarizeBy: none
+		sourceColumn: LeadSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 90c88b66-4c66-4013-8948-7eb99891297a
+		sourceLineageTag: ProductID
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgentID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 661b1fa6-8b77-4816-9768-34add362aaf0
+		sourceLineageTag: AgentID
+		summarizeBy: count
+		sourceColumn: AgentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 0f16c18a-ae1e-4082-b9b3-8371fb10e3d6
+		sourceLineageTag: LeadDate
+		summarizeBy: none
+		sourceColumn: LeadDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedPremium
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 2)
+		lineageTag: 16a86f8e-e680-4e75-b8e2-131aeda69765
+		sourceLineageTag: ExpectedPremium
+		summarizeBy: sum
+		sourceColumn: ExpectedPremium
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column LeadStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 32209bfb-b338-4de9-96fa-8b91b5664152
+		sourceLineageTag: LeadStatus
+		summarizeBy: none
+		sourceColumn: LeadStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConvertedPolicyID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a60e1e90-4cda-4694-ad9f-fca98c20a317
+		sourceLineageTag: ConvertedPolicyID
+		summarizeBy: count
+		sourceColumn: ConvertedPolicyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 4bf1860e-9822-4f8f-a6b8-8c00e0a2829e
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: ba2fa4d6-310a-4a0a-bb39-c33b2e7c6327
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_lead = entity
+		mode: directLake
+		source
+			entityName: dim_lead
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

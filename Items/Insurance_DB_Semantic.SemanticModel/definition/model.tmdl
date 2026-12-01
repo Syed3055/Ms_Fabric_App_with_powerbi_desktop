@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	collation: Latin1_General_100_BIN2_UTF8
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DatabaseQuery"]
+
+annotation PBI_ProTooling = ["WebModelingEdit"]
+
+ref table dim_policy
+ref table fct_claim_payment
+ref table dim_product
+ref table dim_agent
+ref table fct_premium_p
+ref table dim_lead
+ref table dim_branch
+ref table dim_product_c
+ref table dim_service
+ref table dim_customer_feed
+ref table dim_commission
+ref table dim_adjester
+ref table dim_customer
+ref table dim_policy_endo
+ref table fct_claim
+

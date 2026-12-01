@@ -1,0 +1,137 @@
+table dim_product
+	lineageTag: 575727bd-0300-4ecb-bcb6-2153d11b18b3
+	sourceLineageTag: [silver].[dim_product]
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4d981c89-5fbb-400c-971f-c46c98c57765
+		sourceLineageTag: ProductID
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ea3ae9ba-0c5e-4ac0-b51c-f52ae4af9fe2
+		sourceLineageTag: ProductCode
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b8560ac4-4de3-4795-bea4-d575e4134446
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: beeb3e37-f64d-43ce-b9b2-0921d338b2c1
+		sourceLineageTag: CategoryID
+		summarizeBy: none
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinSumInsured
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 2)
+		lineageTag: 7bbee2c5-52ed-4ac8-8c21-9f80cde752ad
+		sourceLineageTag: MinSumInsured
+		summarizeBy: sum
+		sourceColumn: MinSumInsured
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column MaxSumInsured
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 2)
+		lineageTag: 838001df-dad3-4ee0-95f3-909dab2e6f8f
+		sourceLineageTag: MaxSumInsured
+		summarizeBy: sum
+		sourceColumn: MaxSumInsured
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column BasePremiumRatePct
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(5, 2)
+		lineageTag: 6bc4c527-55db-4739-9036-fc0edc20e239
+		sourceLineageTag: BasePremiumRatePct
+		summarizeBy: sum
+		sourceColumn: BasePremiumRatePct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 5d6b20bb-10fa-44d7-831e-28bfb040faa5
+		sourceLineageTag: IsActive
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 1019b373-b64d-4f4a-a986-75746b325e13
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 677db154-d078-43f8-a9e8-cc16a270c32f
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9504be75-7c87-403a-83f1-bf6c2435429d
+		sourceLineageTag: ProductName2
+		summarizeBy: none
+		sourceColumn: ProductName2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = entity
+		mode: directLake
+		source
+			entityName: dim_product
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

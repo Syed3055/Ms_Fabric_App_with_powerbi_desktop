@@ -1,0 +1,57 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "cb785d65-f203-a8bd-4ff1-c4f750de1b8a",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "externalReferences": {
+          "connection": "4a3881d8-c508-4860-aeea-77165a047007"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Notebook1",
+        "dependsOn": []
+      },
+      {
+        "type": "Office365Email",
+        "typeProperties": {
+          "body": "<p>Hi Syed,<br>\nCould you please have a look on, Summary of Insurance_DB pipeline Statistics<br>\n@{variables('Insurance_variable')}@{json(activity('Notebook1').output.result.exitValue).summary}</p>",
+          "to": "syedsyed@far143.onmicrosoft.com",
+          "subject": "Insurance_DB_Notebook Status"
+        },
+        "externalReferences": {
+          "connection": "3859a01c-9032-4c18-926a-33b17ba674ab"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Office365Email1",
+        "dependsOn": [
+          {
+            "activity": "Notebook1",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "variables": {
+      "Insurance_variable": {
+        "type": "String"
+      }
+    }
+  }
+}

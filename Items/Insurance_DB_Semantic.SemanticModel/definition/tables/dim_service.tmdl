@@ -1,0 +1,110 @@
+table dim_service
+	lineageTag: 5493f51f-2642-4396-ab7c-caa223e09b17
+	sourceLineageTag: [silver].[dim_service]
+
+	column ProviderID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2c9df770-2477-41d5-853d-dfeda7ac2d85
+		sourceLineageTag: ProviderID
+		summarizeBy: none
+		sourceColumn: ProviderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProviderName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 96f8ec90-e52c-4314-889d-fac5c4174da1
+		sourceLineageTag: ProviderName
+		summarizeBy: none
+		sourceColumn: ProviderName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProviderType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e5b09c19-7d56-473a-9b92-cb885ca1df4e
+		sourceLineageTag: ProviderType
+		summarizeBy: none
+		sourceColumn: ProviderType
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c318883f-2efd-44ff-99d3-1f0f2ddef1ef
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6a41320e-cbca-46c5-9f8b-a1e26332529d
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsNetwork
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: fd886593-5e35-4d34-bff8-6267d4d4b7a3
+		sourceLineageTag: IsNetwork
+		summarizeBy: none
+		sourceColumn: IsNetwork
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rating
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(2, 1)
+		lineageTag: 3a991d32-0972-4c8a-ba4b-114db4cff488
+		sourceLineageTag: Rating
+		summarizeBy: sum
+		sourceColumn: Rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 9f9b90e1-1f31-4259-af76-bb84d5271509
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 888bcdfb-02d1-4fa8-a354-7828d676cf91
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_service = entity
+		mode: directLake
+		source
+			entityName: dim_service
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

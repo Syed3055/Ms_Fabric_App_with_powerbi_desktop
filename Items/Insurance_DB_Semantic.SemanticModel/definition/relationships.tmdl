@@ -1,0 +1,32 @@
+relationship 8e7b1f9e-e9f3-16b8-fd90-1fe97e77ee17
+	fromColumn: dim_adjester.AdjusterID
+	toColumn: fct_claim.AdjusterID
+
+relationship f504879e-8087-7a51-80e5-26ea861c10b8
+	fromColumn: dim_customer.BranchID
+	toColumn: dim_branch.BranchID
+
+relationship 981ee3a6-8708-2ac3-fc03-ecdba43a659b
+	fromColumn: dim_customer.CustomerID
+	toColumn: dim_customer_feed.CustomerID
+
+relationship 47b16aa2-591f-462e-f4b5-8ade21247d82
+	fromColumn: fct_claim.CustomerID
+	toColumn: dim_customer_feed.CustomerID
+
+relationship 0401f02c-9145-bd4e-1ac6-8fd8cce5dad9
+	fromColumn: dim_policy.CustomerID
+	toColumn: fct_claim.CustomerID
+
+relationship 339af1a3-75b4-dcca-26f7-15aa1535b1ac
+	fromColumn: fct_premium_p.PolicyID
+	toColumn: dim_policy_endo.PolicyID
+
+relationship f018f1fc-d9ea-58f5-f3da-412ab82f80df
+	fromColumn: dim_product.CategoryID
+	toColumn: dim_product_c.CategoryID
+
+relationship 2a3cd972-867b-416a-232e-b198e472d070
+	fromColumn: dim_service.ProviderID
+	toColumn: dim_product.ProductID
+

@@ -1,0 +1,9 @@
+expression DatabaseQuery =
+		let
+		    database = Sql.Database("S4UPBQK4PIME5EBSIO5R7PKBU4-HXM2N5FGFEEEHL2JHE7GOPNLWU.datawarehouse.fabric.microsoft.com", "4086b118-0af1-487e-8b20-e0f8e40ba3ab")
+		in
+		    database
+	lineageTag: 98924ebf-3333-44bd-b18c-6bb41f5545dd
+
+	annotation PBI_IncludeFutureArtifacts = False
+

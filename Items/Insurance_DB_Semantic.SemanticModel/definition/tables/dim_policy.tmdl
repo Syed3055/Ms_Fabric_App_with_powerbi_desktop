@@ -1,0 +1,189 @@
+table dim_policy
+	lineageTag: deb208bc-16fd-4d7f-8833-4ab7592bb910
+	sourceLineageTag: [silver].[dim_policy]
+
+	column PolicyID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 30d71125-ac4c-4782-a0fe-8d70beb57a85
+		sourceLineageTag: PolicyID
+		summarizeBy: count
+		sourceColumn: PolicyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 446be90e-294d-4467-b0c4-eb13d40801e1
+		sourceLineageTag: PolicyNumber
+		summarizeBy: none
+		sourceColumn: PolicyNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: fc7ac4fa-358d-4b8c-acca-6904ab1c1afd
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 42871de0-ba74-4ee0-80b6-d1641387f7c0
+		sourceLineageTag: ProductID
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgentID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6d260e0c-ae4c-4ffa-afb7-5433163614be
+		sourceLineageTag: AgentID
+		summarizeBy: count
+		sourceColumn: AgentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 23a76eab-3be6-4a90-91ef-1411c80ed42c
+		sourceLineageTag: BranchID
+		summarizeBy: count
+		sourceColumn: BranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 17400671-dbf2-4a09-b2bd-51628655ee52
+		sourceLineageTag: StartDate
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 99ff2531-136e-4738-9223-efc40f0abb81
+		sourceLineageTag: EndDate
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column SumInsured
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 2)
+		lineageTag: 211a87ff-505f-4b43-9be1-5945dac2fa39
+		sourceLineageTag: SumInsured
+		summarizeBy: sum
+		sourceColumn: SumInsured
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column TotalPremium
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 2)
+		lineageTag: 7dc1f3df-3ba8-4d58-a029-1bbe7e6b470b
+		sourceLineageTag: TotalPremium
+		summarizeBy: sum
+		sourceColumn: TotalPremium
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column PaymentFrequency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8483601a-949f-40b7-a6c0-fd6a0a5facee
+		sourceLineageTag: PaymentFrequency
+		summarizeBy: none
+		sourceColumn: PaymentFrequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesChannel
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 12d0260a-ee02-4975-b01f-fe9a4879df42
+		sourceLineageTag: SalesChannel
+		summarizeBy: none
+		sourceColumn: SalesChannel
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 741ab97c-91b0-4cda-93e3-b51e1182a106
+		sourceLineageTag: PolicyStatus
+		summarizeBy: none
+		sourceColumn: PolicyStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsRenewal
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 67cdd8e9-1b57-4adf-9946-4c28effe950e
+		sourceLineageTag: IsRenewal
+		summarizeBy: none
+		sourceColumn: IsRenewal
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 34cf0bd8-3c4e-4be3-9228-a75840c24eda
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: a40c02df-369d-4e7c-9924-69a29483c6d4
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_policy = entity
+		mode: directLake
+		source
+			entityName: dim_policy
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

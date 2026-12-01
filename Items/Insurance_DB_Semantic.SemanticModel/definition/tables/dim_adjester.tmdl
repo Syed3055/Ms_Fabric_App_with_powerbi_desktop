@@ -1,0 +1,108 @@
+table dim_adjester
+	lineageTag: 5006238d-9bd5-4bd8-8e19-e97bee022e8f
+	sourceLineageTag: [silver].[dim_adjester]
+
+	column AdjusterID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 143dae82-7357-4106-9728-70d9d5211e9d
+		sourceLineageTag: AdjusterID
+		summarizeBy: none
+		sourceColumn: AdjusterID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AdjusterCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 96171cb8-a045-487a-b994-f903b67df55a
+		sourceLineageTag: AdjusterCode
+		summarizeBy: none
+		sourceColumn: AdjusterCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column AdjusterName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 03033b39-7f15-4849-9428-66f24a276032
+		sourceLineageTag: AdjusterName
+		summarizeBy: none
+		sourceColumn: AdjusterName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Specialization
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5ed91371-4f44-4d83-902e-8a6251c922d9
+		sourceLineageTag: Specialization
+		summarizeBy: none
+		sourceColumn: Specialization
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a2b4d524-d497-4a9c-9146-7a62656705e1
+		sourceLineageTag: BranchID
+		summarizeBy: count
+		sourceColumn: BranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExperienceYears
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 65e67926-53c9-4f0a-b752-a2abd2ccb9a9
+		sourceLineageTag: ExperienceYears
+		summarizeBy: sum
+		sourceColumn: ExperienceYears
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: aeab9b6d-8326-41fd-87b8-399bb7ba9f38
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 7fa44be9-da39-4c27-adc9-e2a9faa7721d
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: a073c287-956e-4465-8d60-a683c7ff0405
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_adjester = entity
+		mode: directLake
+		source
+			entityName: dim_adjester
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

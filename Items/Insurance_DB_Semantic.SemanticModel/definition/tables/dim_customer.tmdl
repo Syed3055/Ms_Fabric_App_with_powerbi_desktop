@@ -1,0 +1,222 @@
+table dim_customer
+	lineageTag: b5d63626-b9c8-45eb-a628-d6af34522235
+	sourceLineageTag: [silver].[dim_customer]
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6a6b00f8-2faa-4fb1-9313-80e48dcf958b
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9186b679-2105-4dd6-8a19-26989d42b634
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c629b08b-f3fb-43f3-89d8-012c99ec7842
+		sourceLineageTag: FirstName
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 11742774-df72-49ef-859f-f6b0f6f079ea
+		sourceLineageTag: LastName
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9421bbb2-8595-4b2a-8908-d91a08e12970
+		sourceLineageTag: Gender
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateOfBirth
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 98155de4-4d9f-4389-91d2-bde230c64242
+		sourceLineageTag: DateOfBirth
+		summarizeBy: none
+		sourceColumn: DateOfBirth
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c66e4b6a-a361-460e-9d2a-e4207a3c241d
+		sourceLineageTag: Phone
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0bc393a7-dede-4fca-bf9a-e66f2a3f1644
+		sourceLineageTag: Email
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e4a49eb5-cd0a-43d7-9fc5-755077064b5a
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1e1f444a-fbfb-4c4c-b703-27b3152f71ff
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column PinCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 115c16c5-df47-421d-9d48-4dea5931d05f
+		sourceLineageTag: PinCode
+		summarizeBy: none
+		sourceColumn: PinCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4089e966-8176-4a7a-8026-9db658c62773
+		sourceLineageTag: Occupation
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnualIncome
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(14, 2)
+		lineageTag: c98289c2-66d4-4653-89ee-b6c3b3cbefe9
+		sourceLineageTag: AnnualIncome
+		summarizeBy: sum
+		sourceColumn: AnnualIncome
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column KYCStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3ec70561-dfa9-41e1-97af-430a3022fe25
+		sourceLineageTag: KYCStatus
+		summarizeBy: none
+		sourceColumn: KYCStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerSegment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8b107e90-3fc3-43bc-ab83-344f1b8c7408
+		sourceLineageTag: CustomerSegment
+		summarizeBy: none
+		sourceColumn: CustomerSegment
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a0ce9971-b848-40df-82b1-d87ad1e9cd7b
+		sourceLineageTag: BranchID
+		summarizeBy: none
+		sourceColumn: BranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegistrationDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 9e402f9d-e8ff-4699-9647-012fe66dae56
+		sourceLineageTag: RegistrationDate
+		summarizeBy: none
+		sourceColumn: RegistrationDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 9e02ff20-9b84-4073-9a6f-0c838a9e99fd
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: fb0147f4-a983-4b25-8a93-03c708b1bc81
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCode2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0668859b-404e-42f6-adef-87e271a26299
+		sourceLineageTag: CustomerCode2
+		summarizeBy: none
+		sourceColumn: CustomerCode2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

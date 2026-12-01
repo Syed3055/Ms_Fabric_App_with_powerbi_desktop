@@ -1,0 +1,76 @@
+table dim_product_c
+	lineageTag: 0c997384-8801-4096-9c08-ea2c62afc451
+	sourceLineageTag: [silver].[dim_product_c]
+
+	column CategoryID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ea6aa641-52c4-4e80-852f-32ec7f379515
+		sourceLineageTag: CategoryID
+		summarizeBy: none
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 11952b3e-15f4-4532-9f8c-3d037e97fa8b
+		sourceLineageTag: CategoryCode
+		summarizeBy: none
+		sourceColumn: CategoryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3cc8dfeb-5f99-45d2-a2ec-a500f3b132b9
+		sourceLineageTag: CategoryName
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 8f9dd213-f5d6-40aa-898e-dc4d7ce307cf
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: a3c80ec0-2ca4-4205-999d-1f26455404cd
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: cb9c54ac-38d6-4537-b760-6c63a5fae548
+		sourceLineageTag: CategoryName2
+		summarizeBy: none
+		sourceColumn: CategoryName2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product_c = entity
+		mode: directLake
+		source
+			entityName: dim_product_c
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

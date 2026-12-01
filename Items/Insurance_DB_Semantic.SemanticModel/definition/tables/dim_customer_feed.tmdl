@@ -1,0 +1,131 @@
+table dim_customer_feed
+	lineageTag: 2fbd3eaa-e04a-4b6c-b71d-b902c7b3ee94
+	sourceLineageTag: [silver].[dim_customer_feed]
+
+	column FeedbackID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 64fcf5d1-8869-4358-acaf-b995dc75b028
+		sourceLineageTag: FeedbackID
+		summarizeBy: count
+		sourceColumn: FeedbackID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2c0e078f-97e1-4ebe-8a36-be1e1f6210f1
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9c75ce10-0bfb-4c88-9619-03070542958b
+		sourceLineageTag: PolicyID
+		summarizeBy: count
+		sourceColumn: PolicyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeedbackDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 84bf8f3a-f7a9-49af-9c1d-9b6fd758d0af
+		sourceLineageTag: FeedbackDate
+		summarizeBy: none
+		sourceColumn: FeedbackDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rating
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 2ae9c9f2-16dc-48a6-97b9-b9af36ffa42d
+		sourceLineageTag: Rating
+		summarizeBy: sum
+		sourceColumn: Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column NPSScore
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 1e89955b-99d8-4425-ad00-63653e181906
+		sourceLineageTag: NPSScore
+		summarizeBy: sum
+		sourceColumn: NPSScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeedbackCategory
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 726fd130-0501-408c-b7b1-9b18af60c89b
+		sourceLineageTag: FeedbackCategory
+		summarizeBy: none
+		sourceColumn: FeedbackCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ab751886-fda3-423f-b04e-6cc48b5efc6d
+		sourceLineageTag: Channel
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comments
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4b7d6850-22d0-43d4-97a2-17aec6a26bc6
+		sourceLineageTag: Comments
+		summarizeBy: none
+		sourceColumn: Comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 3aa5d509-2b69-41c4-a330-96b731ad4506
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: ef09841c-0766-4b89-85f9-70b0f9249b5d
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer_feed = entity
+		mode: directLake
+		source
+			entityName: dim_customer_feed
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Insuarance_DB_Pipeline"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9dc6d7c0-1894-98be-47d2-ce352bdadfef"
+  }
+}

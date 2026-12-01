@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "MirroredDatabase",
+    "displayName": "InsuranceDB"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "facaa631-505f-b6d9-48be-4341f459102c"
+  }
+}

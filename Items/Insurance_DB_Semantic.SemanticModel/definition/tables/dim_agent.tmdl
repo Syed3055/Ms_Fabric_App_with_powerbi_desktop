@@ -1,0 +1,151 @@
+table dim_agent
+	lineageTag: b7fcbbfc-5761-4411-9dff-b5954f7be97b
+	sourceLineageTag: [silver].[dim_agent]
+
+	column AgentID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5dd6be12-5ed4-4598-ab5d-feb4672bf113
+		sourceLineageTag: AgentID
+		summarizeBy: count
+		sourceColumn: AgentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgentCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5f1326a1-7278-4c0b-b6c9-b0e1ba88f04a
+		sourceLineageTag: AgentCode
+		summarizeBy: none
+		sourceColumn: AgentCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgentName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a19a88eb-98d9-4f20-92ca-f0dfc7cf3b4d
+		sourceLineageTag: AgentName
+		summarizeBy: none
+		sourceColumn: AgentName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 80158055-b868-4d0b-9f89-8dd464ce2baa
+		sourceLineageTag: Gender
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f68a6cd8-1cad-4d70-a4b6-9af41c0e15e7
+		sourceLineageTag: Phone
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3f74d006-b8c4-4674-aba9-6f015578476c
+		sourceLineageTag: Email
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ebb56b7c-6cf4-4c6c-813e-b87892dca372
+		sourceLineageTag: BranchID
+		summarizeBy: count
+		sourceColumn: BranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column JoinDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: c01166ce-4be5-4a5e-9c77-d170a1e46529
+		sourceLineageTag: JoinDate
+		summarizeBy: none
+		sourceColumn: JoinDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 601ea540-d4e6-420d-97a1-5a07fed69a64
+		sourceLineageTag: Channel
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommissionPct
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(5, 2)
+		lineageTag: f0c83cb5-39af-456b-aa1c-4389fc533598
+		sourceLineageTag: CommissionPct
+		summarizeBy: sum
+		sourceColumn: CommissionPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Status
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 675a723e-9074-4f71-a2e7-d2c49d95d2ef
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 274710b3-148b-45e2-8867-796e033cd0e4
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 1ef50fa7-2ecf-42a9-b6f1-9423f581e05b
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_agent = entity
+		mode: directLake
+		source
+			entityName: dim_agent
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

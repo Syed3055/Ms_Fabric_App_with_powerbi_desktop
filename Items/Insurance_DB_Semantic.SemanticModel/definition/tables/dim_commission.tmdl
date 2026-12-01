@@ -1,0 +1,115 @@
+table dim_commission
+	lineageTag: 8309dd8d-39b2-47a3-b0cf-f4580839db7d
+	sourceLineageTag: [silver].[dim_commission]
+
+	column CommissionID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 45438f43-a512-409f-8064-ce2d660a5c51
+		sourceLineageTag: CommissionID
+		summarizeBy: count
+		sourceColumn: CommissionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 901a6ac3-ea6b-454d-96c6-e73dda6f23eb
+		sourceLineageTag: PolicyID
+		summarizeBy: count
+		sourceColumn: PolicyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgentID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: baf39f90-1c57-426d-8b2f-67862f4742ca
+		sourceLineageTag: AgentID
+		summarizeBy: count
+		sourceColumn: AgentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommissionPct
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(5, 2)
+		lineageTag: 3f492f6c-427a-468d-b93d-ae543dc0780a
+		sourceLineageTag: CommissionPct
+		summarizeBy: sum
+		sourceColumn: CommissionPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column CommissionAmount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 2)
+		lineageTag: 5e516397-f2ef-4429-92bf-5410567cade0
+		sourceLineageTag: CommissionAmount
+		summarizeBy: sum
+		sourceColumn: CommissionAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column CommissionStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5d639be1-6141-4778-8497-3be8fd6d19e9
+		sourceLineageTag: CommissionStatus
+		summarizeBy: none
+		sourceColumn: CommissionStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommissionDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 9410f5e2-72af-47f2-aeea-b811e36dff0f
+		sourceLineageTag: CommissionDate
+		summarizeBy: none
+		sourceColumn: CommissionDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 3391efc1-7ab1-47be-a911-d5306b4a6abd
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: aa5ae4d5-44d0-4a4b-a353-335ae4f008a8
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_commission = entity
+		mode: directLake
+		source
+			entityName: dim_commission
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

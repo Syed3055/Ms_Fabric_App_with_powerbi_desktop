@@ -1,0 +1,133 @@
+table fct_premium_p
+	lineageTag: 8cfbd716-1311-4f1d-8976-16ad66ecbb91
+	sourceLineageTag: [silver].[fct_premium_p]
+
+	column PaymentID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 281edf15-3884-49f0-915f-dc81991f59fb
+		sourceLineageTag: PaymentID
+		summarizeBy: count
+		sourceColumn: PaymentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9595efb5-7dad-49df-bad8-a571d3631c17
+		sourceLineageTag: PolicyID
+		summarizeBy: none
+		sourceColumn: PolicyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InstallmentNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 3f8bb888-bb4e-486a-b111-a04f2f0d84d8
+		sourceLineageTag: InstallmentNo
+		summarizeBy: sum
+		sourceColumn: InstallmentNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 608110f4-3b0e-465f-b87a-c61f22bb4d74
+		sourceLineageTag: DueDate
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaidDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 4018f250-fd4a-4655-a4c5-4a7169006ef3
+		sourceLineageTag: PaidDate
+		summarizeBy: none
+		sourceColumn: PaidDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 2)
+		lineageTag: e1586810-9c1e-4b80-9a2e-050a48c51d37
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column PaymentMode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3788bb50-1345-429b-b27d-dc623c7f23c2
+		sourceLineageTag: PaymentMode
+		summarizeBy: none
+		sourceColumn: PaymentMode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5ebbe027-5968-4c3a-9458-df8bb11a9b70
+		sourceLineageTag: PaymentStatus
+		summarizeBy: none
+		sourceColumn: PaymentStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransactionRef
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0e6ed006-aae9-462a-b056-19124c077141
+		sourceLineageTag: TransactionRef
+		summarizeBy: none
+		sourceColumn: TransactionRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 54245e21-e32f-44c1-8fbd-a435dae75b05
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 19ac0784-5439-4a97-8b5c-9a0a4d9e8990
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_premium_p = entity
+		mode: directLake
+		source
+			entityName: fct_premium_p
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

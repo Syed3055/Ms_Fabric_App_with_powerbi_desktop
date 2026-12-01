@@ -1,0 +1,101 @@
+table dim_policy_endo
+	lineageTag: c958f58d-4c48-41ab-82cf-d0b1b7273ed9
+	sourceLineageTag: [silver].[dim_policy_endo]
+
+	column EndorsementID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b0cb92f5-6137-491b-b6bd-bb930856cacf
+		sourceLineageTag: EndorsementID
+		summarizeBy: none
+		sourceColumn: EndorsementID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolicyID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2528891b-2f91-42a3-8872-6f5b2b3f8f1c
+		sourceLineageTag: PolicyID
+		summarizeBy: none
+		sourceColumn: PolicyID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndorsementType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b0fb96ce-db6e-471b-af73-e4d05f64f1d4
+		sourceLineageTag: EndorsementType
+		summarizeBy: none
+		sourceColumn: EndorsementType
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndorsementDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: ffda9a47-2780-4f65-8f4a-b8be140339f4
+		sourceLineageTag: EndorsementDate
+		summarizeBy: none
+		sourceColumn: EndorsementDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PremiumChange
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(12, 2)
+		lineageTag: b7a0a9df-80dc-48e4-9404-23ff38ef644d
+		sourceLineageTag: PremiumChange
+		summarizeBy: none
+		sourceColumn: PremiumChange
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column EndorsementStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e0961927-f2a7-4f21-b6d9-3ebf6a80ab7b
+		sourceLineageTag: EndorsementStatus
+		summarizeBy: none
+		sourceColumn: EndorsementStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: db40b647-108a-4ec2-85d8-cfadec98b1c3
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 110165e1-3982-4e64-b894-f47d4b789e18
+		sourceLineageTag: ModifiedDate
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_policy_endo = entity
+		mode: directLake
+		source
+			entityName: dim_policy_endo
+			schemaName: silver
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
